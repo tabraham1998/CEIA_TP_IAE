@@ -6,6 +6,7 @@ Trabajo práctico de Inteligencia Artificial Embebida
 
 * Tomás Abraham
 * Francisco Valentín Meaca
+* Mariano Marchetta
 
 ## Tema
 
