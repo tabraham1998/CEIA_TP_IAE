@@ -103,11 +103,15 @@ def resnet_cifar(n: int, anchos=(16, 32, 64)) -> dict:
 
 
 CONFIGS: dict[str, dict] = {
-    # Baseline provisto (y teacher para KD).
+    # Baseline provisto.
     "resnet56": resnet_cifar(9),
-    "resnet20": resnet_cifar(3),
-}
 
+    # ResNet-20.
+    "resnet20": resnet_cifar(3),
+
+    # Experimento 1: ResNet-56 con anchos reducidos.
+    "resnet56_w6": resnet_cifar(9, anchos=(6, 12, 24)),
+}
 
 def construir(nombre_o_cfg, num_clases: int = 100) -> Red:
     cfg = CONFIGS[nombre_o_cfg] if isinstance(nombre_o_cfg, str) else nombre_o_cfg
