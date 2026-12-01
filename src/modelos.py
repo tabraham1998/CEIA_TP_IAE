@@ -16,6 +16,8 @@ Tipos de bloque:
              ESP-DL no tiene el zero-padding por canales de la opción A).
   - "ir":    inverted residual de MobileNetV2 (1x1 expand → dw3x3 → 1x1 project).
   - "dws":   depthwise separable (dw3x3 → 1x1), sin atajo.
+  - "conv":  conv 3x3 + BN + ReLU plana, sin atajo (agregado por el equipo, notebook 3).
+             Sirve para bajar de resolución sin el costo de RAM de un bloque residual.
 
 Pueden usar cualquier arquitectura: esto es sólo una ayuda. El baseline
 (ResNet-56) está definido acá.
@@ -72,7 +74,18 @@ class DWS(nn.Module):
         return self.f(x)
 
 
-BLOQUES = {"basic": Basic, "ir": InvRes, "dws": DWS}
+class Conv(nn.Module):
+    """Conv 3x3 plana (sin atajo). Agregado por el equipo para la notebook 3."""
+
+    def __init__(self, cin, cout, s, exp=1):
+        super().__init__()
+        self.f = conv_bn(cin, cout, 3, s)
+
+    def forward(self, x):
+        return self.f(x)
+
+
+BLOQUES = {"basic": Basic, "ir": InvRes, "dws": DWS, "conv": Conv}
 
 
 class Red(nn.Module):
@@ -111,6 +124,16 @@ CONFIGS: dict[str, dict] = {
 
     # Experimento 1: ResNet-56 con anchos reducidos.
     "resnet56_w6": resnet_cifar(9, anchos=(6, 12, 24)),
+
+    # Experimento 2 (notebook 3): student para knowledge distillation.
+    # Menos capas y más anchas que resnet56_w6:
+    #   32x32: stem conv 3→16 (sin residuales: a 32x32 cada canal ocupa 1 KB de RAM)
+    #   16x16: conv 16→32 s2 (plana) + 3 bloques basic de 32 canales  ← pico 3×8 KB = 24 KB
+    #    8x8 : conv 32→64 s2 (plana) + dws 64
+    #    4x4 : dws 64→128 s2 + dws 128 (depthwise separable: ~8x menos pesos que 3x3 densa)
+    "student_bronce": {"stem": (16, 1), "stages": [
+        ("conv", 32, 1, 2, 1), ("basic", 32, 3, 1, 1),
+        ("conv", 64, 1, 2, 1), ("dws", 64, 1, 1, 1), ("dws", 128, 2, 2, 1)]},
 }
 
 def construir(nombre_o_cfg, num_clases: int = 100) -> Red:
