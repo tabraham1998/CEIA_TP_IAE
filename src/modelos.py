@@ -134,6 +134,14 @@ CONFIGS: dict[str, dict] = {
     "student_bronce": {"stem": (16, 1), "stages": [
         ("conv", 32, 1, 2, 1), ("basic", 32, 3, 1, 1),
         ("conv", 64, 1, 2, 1), ("dws", 64, 1, 1, 1), ("dws", 128, 2, 2, 1)]},
+
+    # Candidato Plata: agrega capacidad en la etapa 16x16 manteniendo el
+    # presupuesto de MACs y activaciones dentro de los límites del TP.
+    "student_plata": {"stem": (10, 1), "stages": [
+        ("conv", 20, 1, 2, 1), ("basic", 20, 2, 1, 1),
+        ("conv", 40, 1, 2, 1), ("basic", 40, 1, 1, 1),
+        ("conv", 80, 1, 2, 1), ("dws", 80, 1, 1, 1),
+        ("dws", 80, 1, 2, 1)]},
 }
 
 def construir(nombre_o_cfg, num_clases: int = 100) -> Red:
