@@ -20,10 +20,10 @@ knowledge distillation (KD) usando `baseline_resnet56` como teacher. El modelo
 Plata agrega un bloque residual en la etapa de 16×16 para ganar capacidad sin
 superar los límites de cómputo y memoria.
 
-| Modelo | Accuracy int8 | Pesos `.espdl` | Pico de activaciones | MACs | Resultado | 
-| --- | ---: | ---: | ---: | ---: | --- |
-| Bronce (`student_bronce`) | 66,66 % | 147,5 KB | 24 KB | 17,69 M | Cumple Bronce |
-| Plata v2 (`student_plata`) | 63,12 % | 125,6 KB | 15 KB | 7,34 M | Cumple Plata y Bronce |
+| Modelo | Accuracy int8 | Score (menor es mejor) | Pesos `.espdl` | Pico de activaciones | MACs | Resultado |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Bronce (`student_bronce`) | 66,66 % | 0,1480 | 147,5 KB | 24 KB | 17,69 M | Cumple Bronce |
+| Plata v2 (`student_plata`) | 63,12 % | 0,0954 | 125,6 KB | 15 KB | 7,34 M | Cumple Plata y Bronce |
 
 ### Dónde están los archivos
 
