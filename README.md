@@ -13,43 +13,33 @@ Trabajo práctico de Inteligencia Artificial Embebida
 Compresión de modelo ResNet-56 entrenado para clasificar imágenes CIFAR-100.
 Debe poder correr en un ESP32-S3.
 
-## Modelos Bronce y Plata
+## Modelo de entrega
 
-Se probaron arquitecturas compactas para CIFAR-100 y se entrenaron con
-knowledge distillation (KD) usando `baseline_resnet56` como teacher. El modelo
-Plata agrega un bloque residual en la etapa de 16×16 para ganar capacidad sin
-superar los límites de cómputo y memoria.
+El modelo elegido para la entrega es **`student_compacto_reforzado`**, un clasificador de 100 clases para CIFAR-100. Parte de la arquitectura del estudiante factorizado anterior, que obtuvo **55,45 % de accuracy int8**. La versión reforzada agrega un bloque residual de 40 canales a resolución 8×8 y amplía de 80 a 96 canales la última capa antes del clasificador.
 
-| Modelo | Accuracy int8 | Score (menor es mejor) | Pesos `.espdl` | Pico de activaciones | MACs | Resultado |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Bronce (`student_bronce`) | 66,66 % | 0,1480 | 147,5 KB | 24 KB | 17,69 M | Cumple Bronce |
-| Plata v2 (`student_plata`) | 63,12 % | 0,0954 | 125,6 KB | 15 KB | 7,34 M | Cumple Plata y Bronce |
+En la corrida de Colab se exportó el checkpoint de la **época 235**, con **58,80 % de accuracy float** y **56,62 % de accuracy int8** en validación.
 
-### Dónde están los archivos
+| Evaluación oficial en CPU | Accuracy float | Accuracy int8 | Tamaño `.espdl` | Pico de activaciones | MACs | Score | Nivel |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `student_compacto_reforzado` | 58,20 % | 55,86 % | 61,5 KiB | 16 KiB | 1.813.760 | 0,0396 | Oro |
 
-- **Bronce:** modelo ONNX en `src/resultados/student_bronce.onnx`; checkpoint de
-  PyTorch en `src/resultados/student_bronce.pth`; registro del entrenamiento en
-  `src/resultados/student_bronce.log.json`.
-- **Plata v2 (modelo recomendado):** ONNX, checkpoint, registro y artefactos de
-  evaluación en `src/resultados/plata/v2/`. El ONNX para entregar es
-  `src/resultados/plata/v2/student_plata.onnx`; el `.espdl` cuantizado está en
-  `src/resultados/plata/v2/student_plata.espdl`.
-- **Plata v1:** `src/resultados/plata/v1/`. Esta primera versión quedó en 61,01 %
-  int8 y no alcanzó el mínimo; se conserva como referencia del experimento.
+El evaluador midió la accuracy sobre las 10.000 imágenes de test. El resultado queda por debajo del 63 % de accuracy int8 que exige la competencia. [Métricas oficiales](src/resultados/compacto/v2/student_compacto_reforzado.json)
 
-La configuración reproducible de la arquitectura Plata está registrada como
-`student_plata` en `src/modelos.py`. Las pruebas y el proceso de entrenamiento
-están documentados en `src/notebooks/4-candidato-plata.ipynb`.
+## Datos y entrenamiento
 
-## Organización
+El notebook entrena el estudiante desde una inicialización nueva. Usa como profesor la ResNet-56 entregada por la cátedra, guardada en `src/baseline_resnet56.pth`. La destilación desacoplada (DKD) transfiere información del profesor sobre la clase correcta y sobre el resto de las clases durante el entrenamiento. [Checkpoint base](src/baseline_resnet56.pth) · [Paper de DKD](https://arxiv.org/abs/2203.08679)
 
-Los scripts proporcionados por la cátedra de encuentran en el directorio /src
+`datos.py` carga CIFAR-100 y fija la normalización y la partición de 45.000 imágenes de entrenamiento y 5.000 de validación. Se entrena durante 240 épocas en Colab y se exporta el checkpoint con mayor accuracy float de validación. La validación int8 usa 512 imágenes para calibrar y las otras 4.488 para medir. La evaluación oficial se corre en CPU con las 10.000 imágenes de test. [Datos](src/datos.py) · [Evaluador](src/evaluar.py) · [Enunciado](ENUNCIADO.md)
 
-Además genero dentro de src los subdirectorios: notebooks, experimentos y resultados.
+## Reproducción y resultados
 
-| Directorio | Contenido | 
+El notebook contiene la configuración, el entrenamiento, la exportación ONNX y los comandos de evaluación. Descarga el código base desde la revisión `bdd4d4e` y guarda los checkpoints en Drive para reanudar la ejecución. [Notebook del modelo reforzado](src/notebooks/6-compacto-reforzado.ipynb)
+
+Los archivos de este modelo se guardan en `src/resultados/compacto/v2/` con el nombre base `student_compacto_reforzado`.
+
+| Extensión | Procedencia y contenido |
 | --- | --- |
-| `src/`	| Código y archivos originales de la cátedra.|
-|`notebooks/` | Notebooks para experimentar, analizar y visualizar.|
-|`experimentos/`| Código propio para nuevas arquitecturas y técnicas de compresión.|
-|`resultados/` | Métricas, registros y resultados de cada prueba.|
+| `.onnx` | El notebook exporta el modelo float elegido. Es el archivo de entrega. |
+| `.pth` | El notebook guarda la configuración y los pesos de PyTorch de ese mismo checkpoint. |
+| `.log.json` | El notebook registra la receta, la revisión del código y las métricas de validación. |
+| `.json` | `evaluar.py` genera el informe oficial en CPU con accuracy, tamaño, activaciones y MACs. |

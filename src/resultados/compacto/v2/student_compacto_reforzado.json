@@ -1,0 +1,16 @@
+{
+  "modelo": "student_compacto_reforzado.onnx",
+  "parametros": 37228,
+  "macs": 1813760,
+  "pico_activaciones_bytes": 16384,
+  "pico_en": "Conv /features/features.1/f/f.0/f.0.0/Conv",
+  "pesos_bytes": 62976,
+  "acc_int8": 0.5586,
+  "acc_float": 0.582,
+  "niveles": [
+    "Oro"
+  ],
+  "nivel": "Oro",
+  "compite": false,
+  "score": 0.03961462541397525
+}

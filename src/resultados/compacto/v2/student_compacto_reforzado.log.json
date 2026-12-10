@@ -1,0 +1,277 @@
+{
+  "modelo": "student_compacto_reforzado",
+  "cfg": {
+    "stem": [
+      32,
+      2
+    ],
+    "stages": [
+      [
+        "dws",
+        32,
+        2,
+        1,
+        1
+      ],
+      [
+        "dws",
+        40,
+        1,
+        2,
+        1
+      ],
+      [
+        "factor",
+        40,
+        1,
+        1,
+        32
+      ],
+      [
+        "ir",
+        40,
+        1,
+        1,
+        1
+      ],
+      [
+        "dws",
+        56,
+        1,
+        2,
+        1
+      ],
+      [
+        "ir",
+        56,
+        1,
+        1,
+        1
+      ],
+      [
+        "dws",
+        96,
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "teacher": "baseline_resnet56.pth",
+  "epocas": 240,
+  "bs": 128,
+  "lr": 0.06,
+  "wd": 0.0005,
+  "T": 4.0,
+  "beta_dkd": 2.0,
+  "seed": 0,
+  "best_val": 0.588,
+  "historia": [
+    {
+      "epoca": 5,
+      "accuracy_float": 0.3548
+    },
+    {
+      "epoca": 10,
+      "accuracy_float": 0.434
+    },
+    {
+      "epoca": 15,
+      "accuracy_float": 0.4738
+    },
+    {
+      "epoca": 20,
+      "accuracy_float": 0.484
+    },
+    {
+      "epoca": 25,
+      "accuracy_float": 0.4932
+    },
+    {
+      "epoca": 30,
+      "accuracy_float": 0.5054
+    },
+    {
+      "epoca": 35,
+      "accuracy_float": 0.5078
+    },
+    {
+      "epoca": 40,
+      "accuracy_float": 0.5114
+    },
+    {
+      "epoca": 45,
+      "accuracy_float": 0.515
+    },
+    {
+      "epoca": 50,
+      "accuracy_float": 0.5242
+    },
+    {
+      "epoca": 55,
+      "accuracy_float": 0.5338
+    },
+    {
+      "epoca": 60,
+      "accuracy_float": 0.5366
+    },
+    {
+      "epoca": 65,
+      "accuracy_float": 0.5394
+    },
+    {
+      "epoca": 70,
+      "accuracy_float": 0.5466
+    },
+    {
+      "epoca": 75,
+      "accuracy_float": 0.538
+    },
+    {
+      "epoca": 80,
+      "accuracy_float": 0.546
+    },
+    {
+      "epoca": 85,
+      "accuracy_float": 0.5518
+    },
+    {
+      "epoca": 90,
+      "accuracy_float": 0.555
+    },
+    {
+      "epoca": 95,
+      "accuracy_float": 0.555
+    },
+    {
+      "epoca": 100,
+      "accuracy_float": 0.5556
+    },
+    {
+      "epoca": 105,
+      "accuracy_float": 0.5576
+    },
+    {
+      "epoca": 110,
+      "accuracy_float": 0.5584
+    },
+    {
+      "epoca": 115,
+      "accuracy_float": 0.559
+    },
+    {
+      "epoca": 120,
+      "accuracy_float": 0.5604
+    },
+    {
+      "epoca": 125,
+      "accuracy_float": 0.5618
+    },
+    {
+      "epoca": 130,
+      "accuracy_float": 0.5626
+    },
+    {
+      "epoca": 135,
+      "accuracy_float": 0.5634
+    },
+    {
+      "epoca": 140,
+      "accuracy_float": 0.565
+    },
+    {
+      "epoca": 145,
+      "accuracy_float": 0.5696
+    },
+    {
+      "epoca": 150,
+      "accuracy_float": 0.57
+    },
+    {
+      "epoca": 155,
+      "accuracy_float": 0.5758
+    },
+    {
+      "epoca": 160,
+      "accuracy_float": 0.5756
+    },
+    {
+      "epoca": 165,
+      "accuracy_float": 0.5744
+    },
+    {
+      "epoca": 170,
+      "accuracy_float": 0.5786
+    },
+    {
+      "epoca": 175,
+      "accuracy_float": 0.5738
+    },
+    {
+      "epoca": 180,
+      "accuracy_float": 0.5824
+    },
+    {
+      "epoca": 185,
+      "accuracy_float": 0.5806
+    },
+    {
+      "epoca": 190,
+      "accuracy_float": 0.5852
+    },
+    {
+      "epoca": 195,
+      "accuracy_float": 0.581
+    },
+    {
+      "epoca": 200,
+      "accuracy_float": 0.5826
+    },
+    {
+      "epoca": 205,
+      "accuracy_float": 0.5814
+    },
+    {
+      "epoca": 210,
+      "accuracy_float": 0.581
+    },
+    {
+      "epoca": 215,
+      "accuracy_float": 0.583
+    },
+    {
+      "epoca": 220,
+      "accuracy_float": 0.58
+    },
+    {
+      "epoca": 225,
+      "accuracy_float": 0.5842
+    },
+    {
+      "epoca": 230,
+      "accuracy_float": 0.5866
+    },
+    {
+      "epoca": 235,
+      "accuracy_float": 0.588
+    },
+    {
+      "epoca": 240,
+      "accuracy_float": 0.587
+    }
+  ],
+  "procedencia": {
+    "revision_codigo": "bdd4d4e47712b876b30a58059675992a1da30799",
+    "datos": "src/datos.py",
+    "checkpoint_profesor": "src/baseline_resnet56.pth",
+    "notebook": "src/notebooks/6-compacto-reforzado.ipynb"
+  },
+  "epoca_exportada": 235,
+  "validacion_int8": {
+    "accuracy_int8": 0.5661764705882353,
+    "macs": 1813760,
+    "activaciones_bytes": 16384,
+    "pesos_bytes": 62976,
+    "imagenes": 4488
+  }
+}
