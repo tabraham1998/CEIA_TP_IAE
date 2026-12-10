@@ -1,5 +1,5 @@
 {
-  "modelo": "student_compacto_reforzado.onnx",
+  "modelo": "student_oro.onnx",
   "parametros": 37228,
   "macs": 1813760,
   "pico_activaciones_bytes": 16384,

@@ -1,5 +1,5 @@
 {
-  "modelo": "student_compacto_reforzado",
+  "modelo": "student_oro",
   "cfg": {
     "stem": [
       32,
@@ -264,7 +264,8 @@
     "revision_codigo": "bdd4d4e47712b876b30a58059675992a1da30799",
     "datos": "src/datos.py",
     "checkpoint_profesor": "src/baseline_resnet56.pth",
-    "notebook": "src/notebooks/6-compacto-reforzado.ipynb"
+    "notebook": "src/notebooks/6-candidato-oro.ipynb",
+    "nombre_entrenamiento": "student_compacto_reforzado"
   },
   "epoca_exportada": 235,
   "validacion_int8": {

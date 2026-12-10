@@ -13,33 +13,45 @@ Trabajo práctico de Inteligencia Artificial Embebida
 Compresión de modelo ResNet-56 entrenado para clasificar imágenes CIFAR-100.
 Debe poder correr en un ESP32-S3.
 
-## Modelo de entrega
+## Modelos de entrega
 
-El modelo elegido para la entrega es **`student_compacto_reforzado`**, un clasificador de 100 clases para CIFAR-100. Parte de la arquitectura del estudiante factorizado anterior, que obtuvo **55,45 % de accuracy int8**. La versión reforzada agrega un bloque residual de 40 canales a resolución 8×8 y amplía de 80 a 96 canales la última capa antes del clasificador.
+La entrega del equipo incluye **Bronce, Plata v2 y Oro**. Los tres resultados corresponden a la evaluación oficial en CPU sobre las 10.000 imágenes de test de CIFAR-100.
 
-En la corrida de Colab se exportó el checkpoint de la **época 235**, con **58,80 % de accuracy float** y **56,62 % de accuracy int8** en validación.
+| Modelo ONNX | Accuracy int8 | Tamaño `.espdl` | Pico de activaciones | MACs | Score | Niveles que cumple | Métricas |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| [Bronce](src/resultados/student_bronce.onnx) | 66,66 % | 147,5 KiB | 24 KiB | 17.690.112 | 0,1480 | Bronce | [JSON](src/resultados/student_bronce.json) |
+| [Plata v2](src/resultados/plata/v2/student_plata.onnx) | 63,12 % | 125,6 KiB | 15 KiB | 7.338.880 | 0,0954 | Bronce y Plata | [JSON](src/resultados/plata/v2/student_plata.json) |
+| [Oro](src/resultados/oro/v2/student_oro.onnx) | 55,86 % | 61,5 KiB | 16 KiB | 1.813.760 | 0,0396 | Oro | [JSON](src/resultados/oro/v2/student_oro.json) |
 
-| Evaluación oficial en CPU | Accuracy float | Accuracy int8 | Tamaño `.espdl` | Pico de activaciones | MACs | Score | Nivel |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `student_compacto_reforzado` | 58,20 % | 55,86 % | 61,5 KiB | 16 KiB | 1.813.760 | 0,0396 | Oro |
-
-El evaluador midió la accuracy sobre las 10.000 imágenes de test. El resultado queda por debajo del 63 % de accuracy int8 que exige la competencia. [Métricas oficiales](src/resultados/compacto/v2/student_compacto_reforzado.json)
+**Plata v2** tiene el menor score entre los modelos habilitados para la competencia. Para participar hay que cumplir la fila de Bronce, que exige al menos 63 % de accuracy int8. [Enunciado](ENUNCIADO.md)
 
 ## Datos y entrenamiento
 
-El notebook entrena el estudiante desde una inicialización nueva. Usa como profesor la ResNet-56 entregada por la cátedra, guardada en `src/baseline_resnet56.pth`. La destilación desacoplada (DKD) transfiere información del profesor sobre la clase correcta y sobre el resto de las clases durante el entrenamiento. [Checkpoint base](src/baseline_resnet56.pth) · [Paper de DKD](https://arxiv.org/abs/2203.08679)
+`datos.py` carga CIFAR-100 y fija la normalización y la partición de 45.000 imágenes de entrenamiento y 5.000 de validación. Los tres estudiantes se entrenaron por destilación desde el checkpoint ResNet-56 provisto por la cátedra. [Datos](src/datos.py) · [Checkpoint base](src/baseline_resnet56.pth)
 
-`datos.py` carga CIFAR-100 y fija la normalización y la partición de 45.000 imágenes de entrenamiento y 5.000 de validación. Se entrena durante 240 épocas en Colab y se exporta el checkpoint con mayor accuracy float de validación. La validación int8 usa 512 imágenes para calibrar y las otras 4.488 para medir. La evaluación oficial se corre en CPU con las 10.000 imágenes de test. [Datos](src/datos.py) · [Evaluador](src/evaluar.py) · [Enunciado](ENUNCIADO.md)
+- **Bronce.** La arquitectura y la receta de entrenamiento están documentadas en su notebook. El checkpoint y el log quedan en `src/resultados/`. [Notebook de Bronce](src/notebooks/3-student.ipynb) · [Log de Bronce](src/resultados/student_bronce.log.json)
+- **Plata v2.** Agrega un bloque residual a resolución 16×16 respecto de Plata v1. La primera versión obtuvo 61,01 % de accuracy int8 y queda como referencia del experimento. La configuración `student_plata` está registrada en `modelos.py`. [Notebook de Plata](src/notebooks/4-candidato-plata.ipynb) · [Log de Plata v2](src/resultados/plata/v2/student_plata.log.json) · [Métricas de Plata v1](src/resultados/plata/v1/student_plata_eval_final.json)
 
-## Reproducción y resultados
+### Oro
 
-El notebook contiene la configuración, el entrenamiento, la exportación ONNX y los comandos de evaluación. Descarga el código base desde la revisión `bdd4d4e` y guarda los checkpoints en Drive para reanudar la ejecución. [Notebook del modelo reforzado](src/notebooks/6-compacto-reforzado.ipynb)
+El estudiante toma como referencia la arquitectura factorizada anterior, que obtuvo 55,45 % de accuracy int8. Agrega un bloque residual de 40 canales a resolución 8×8 y amplía de 80 a 96 canales la última capa antes del clasificador. Se entrena desde una inicialización nueva con destilación desacoplada, que transfiere información de la clase correcta y de las alternativas. [Paper de DKD](https://arxiv.org/abs/2203.08679)
 
-Los archivos de este modelo se guardan en `src/resultados/compacto/v2/` con el nombre base `student_compacto_reforzado`.
+La corrida de Colab de 240 épocas exportó el checkpoint de la **época 235**, con **58,80 % de accuracy float** y **56,62 % de accuracy int8** en validación. La cuantización de validación usa 512 imágenes para calibrar y las otras 4.488 para medir. El notebook conserva la corrida registrada con el nombre `student_compacto_reforzado` y genera los archivos de entrega con el nombre `student_oro`. [Notebook de Oro](src/notebooks/6-candidato-oro.ipynb) · [Log de Oro](src/resultados/oro/v2/student_oro.log.json)
 
-| Extensión | Procedencia y contenido |
+## Organización
+
+| Directorio | Contenido |
 | --- | --- |
-| `.onnx` | El notebook exporta el modelo float elegido. Es el archivo de entrega. |
-| `.pth` | El notebook guarda la configuración y los pesos de PyTorch de ese mismo checkpoint. |
-| `.log.json` | El notebook registra la receta, la revisión del código y las métricas de validación. |
-| `.json` | `evaluar.py` genera el informe oficial en CPU con accuracy, tamaño, activaciones y MACs. |
+| `src/` | Código base de la cátedra, arquitectura de los estudiantes y evaluador oficial. |
+| `src/notebooks/` | Arquitecturas, entrenamiento, exportación y evaluación de los modelos. |
+| `src/experimentos/` | Exportaciones de pruebas intermedias. |
+| `src/resultados/` | Artefactos de Bronce en la raíz, de Plata en `plata/v2/` y de Oro en `oro/v2/`. |
+
+Cada entrega incluye el ONNX float, el checkpoint `.pth`, el log `.log.json` y el JSON de evaluación. El evaluador recibe el ONNX y genera el `.espdl` int8 para ESP32-S3. [Evaluador](src/evaluar.py)
+
+Con el entorno Python del proyecto activo, la evaluación de Oro se ejecuta desde `src/` en PowerShell.
+
+```powershell
+$env:PYTHONHASHSEED = '0'
+python -u evaluar.py resultados/oro/v2/student_oro.onnx --device cpu --verbose --json resultados/oro/v2/student_oro.json
+```
