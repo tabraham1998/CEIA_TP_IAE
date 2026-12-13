@@ -52,8 +52,9 @@ Finalmente, el notebook evalúa los modelos exportados con el evaluador del proy
 | Plata v2 (base) | 104,2 KB | 15 KB | 7,34 M | 63,12 % | 0,0954 |
 | Poda manual, canal 25 | 103,8 KB | 15 KB | 7,33 M | 63,50 % | 0,0955 |
 | Poda estructurada, 8 canales (10 %) | 100,6 KB | 15,0 KB | 7,28 M | 63,04 % | 0,0933 |
+| Poda estructurada, 16 canales (20 %) | 97,5 KB | 15,0 KB | 7,15 M | 62,38 % | 0,0911 |
 
-La poda del 10 % reduce ligeramente el tamaño y los MACs y mejora el score informado, aunque su accuracy queda apenas por debajo del 63 % requerido para Bronce. La variante del canal 25 supera el umbral de accuracy, pero su score informado es levemente mayor que el del baseline. Los archivos generados por el experimento —checkpoints, ONNX, reportes JSON y binarios ESP-DL— están en [`src/notebooks/salidas_pruning/`](src/notebooks/salidas_pruning/). [Notebook de poda](src/notebooks/5-experimentos-poda.ipynb)
+La poda del 10 % reduce ligeramente el tamaño y los MACs, mejora el score informado y conserva el umbral de Bronce (63 % de accuracy int8). La poda del 20 % reduce aún más los parámetros y los MACs, pero obtiene **62,38 % de accuracy int8**, por debajo del mínimo de Bronce; por eso no compite en esa categoría. Su score de 0,0911 no compensa el incumplimiento del requisito de accuracy. La variante del canal 25 supera el umbral de accuracy, aunque su score informado es levemente mayor que el del baseline. Los archivos generados por el experimento —checkpoints, ONNX, reportes JSON y binarios ESP-DL— están en [`src/notebooks/salidas_pruning/`](src/notebooks/salidas_pruning/). [Notebook de poda](src/notebooks/5-experimentos-poda.ipynb)
 
 ## Organización
 
