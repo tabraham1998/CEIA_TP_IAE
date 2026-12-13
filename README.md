@@ -38,6 +38,23 @@ El estudiante toma como referencia la arquitectura factorizada anterior, que obt
 
 La corrida de Colab de 240 épocas exportó el checkpoint de la **época 235**, con **58,80 % de accuracy float** y **56,62 % de accuracy int8** en validación. La cuantización de validación usa 512 imágenes para calibrar y las otras 4.488 para medir. El notebook conserva la corrida registrada con el nombre `student_compacto_reforzado` y genera los archivos de entrega con el nombre `student_oro`. [Notebook de Oro](src/notebooks/6-candidato-oro.ipynb) · [Log de Oro](src/resultados/oro/v2/student_oro.log.json)
 
+### Experimentos de poda de Plata
+
+El notebook parte de **Plata v2** (63,12 % de accuracy int8, 7,34 M MACs y score 0,0954) y explora poda estructurada para reducir parámetros y operaciones sin perder el umbral de Bronce. Primero inspecciona la importancia L1 de los filtros convolucionales y las dependencias entre capas; luego carga el checkpoint de Plata y prueba dos variantes:
+
+1. **Poda del canal 25:** elimina ese canal de la transición de 40 a 80 y ajusta las capas depthwise, pointwise y la normalización asociadas.
+2. **Poda del 10 %:** usa Torch-Pruning y magnitud L1 para retirar 8 de los 80 canales de la capa `features.6.f.0`; comprueba la estructura, hace fine-tuning por hasta 50 épocas y exporta ONNX.
+
+Finalmente, el notebook evalúa los modelos exportados con el evaluador del proyecto y compara tamaño, memoria pico, MACs, accuracy int8 y score. Los resultados informados por el notebook son:
+
+| Variante | Pesos | Pico de activaciones | MACs | Accuracy int8 | Score |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Plata v2 (base) | 104,2 KB | 15 KB | 7,34 M | 63,12 % | 0,0954 |
+| Poda manual, canal 25 | 103,8 KB | 15 KB | 7,33 M | 63,50 % | 0,0955 |
+| Poda estructurada, 8 canales (10 %) | 100,6 KB | 15,0 KB | 7,28 M | 63,04 % | 0,0933 |
+
+La poda del 10 % reduce ligeramente el tamaño y los MACs y mejora el score informado, aunque su accuracy queda apenas por debajo del 63 % requerido para Bronce. La variante del canal 25 supera el umbral de accuracy, pero su score informado es levemente mayor que el del baseline. Los archivos generados por el experimento —checkpoints, ONNX, reportes JSON y binarios ESP-DL— están en [`src/notebooks/salidas_pruning/`](src/notebooks/salidas_pruning/). [Notebook de poda](src/notebooks/5-experimentos-poda.ipynb)
+
 ## Organización
 
 | Directorio | Contenido |
@@ -46,6 +63,7 @@ La corrida de Colab de 240 épocas exportó el checkpoint de la **época 235**, 
 | `src/notebooks/` | Arquitecturas, entrenamiento, exportación y evaluación de los modelos. |
 | `src/experimentos/` | Exportaciones de pruebas intermedias. |
 | `src/resultados/` | Artefactos de Bronce en la raíz, de Plata en `plata/v2/` y de Oro en `oro/v2/`. |
+| `src/notebooks/salidas_pruning/` | Checkpoints, modelos ONNX, reportes del evaluador y binarios ESP-DL de las variantes podadas de Plata. |
 
 Cada entrega incluye el ONNX float, el checkpoint `.pth`, el log `.log.json` y el JSON de evaluación. El evaluador recibe el ONNX y genera el `.espdl` int8 para ESP32-S3. [Evaluador](src/evaluar.py)
 
