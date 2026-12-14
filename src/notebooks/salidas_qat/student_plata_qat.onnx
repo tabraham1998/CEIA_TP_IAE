@@ -1,0 +1,1243 @@
+
+pytorch
+2.15.0+cpu:ë±
+‹
+input
+features.0.0.weight
+features.0.0.weight_biasgetitemnode_Conv_204"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†Jî
+	namespaceÜ: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.0: torch.nn.modules.container.Sequential/features.0.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training: aten._native_batch_norm_legit_no_training.defaultJV
+!pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJÌ
+pkg.torch.onnx.class_hierarchy ['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J∏
+pkg.torch.onnx.fx_nodeù%_native_batch_norm_legit_no_training : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d, %p_features_0_1_weight, %p_features_0_1_bias, %b_features_0_1_running_mean, %b_features_0_1_running_var, 0.1, 1e-05), kwargs = {})Jt
+pkg.torch.onnx.name_scopesV['', 'features', 'features.0', 'features.0.1', '_native_batch_norm_legit_no_training']JÄ
+pkg.torch.onnx.stack_trace·File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+≤
+
+getitemrelu	node_relu"ReluJŒ
+	namespace¿: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.0: torch.nn.modules.container.Sequential/features.0.2: torch.nn.modules.activation.ReLU/relu: aten.relu.defaultJ«
+pkg.torch.onnx.class_hierarchy§['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JÑ
+pkg.torch.onnx.fx_nodej%relu : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem,), kwargs = {})JT
+pkg.torch.onnx.name_scopes6['', 'features', 'features.0', 'features.0.2', 'relu']Jó
+pkg.torch.onnx.stack_trace¯File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+¥
+relu
+features.1.f.0.weight
+features.1.f.0.weight_bias	getitem_3node_Conv_206"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†Jπ
+	namespace´: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.1: __main__.ConvBlock/features.1.f: torch.nn.modules.container.Sequential/features.1.f.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_1: aten._native_batch_norm_legit_no_training.defaultJV
+!pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJÉ
+pkg.torch.onnx.class_hierarchy‡['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.ConvBlock', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jƒ
+pkg.torch.onnx.fx_node©%_native_batch_norm_legit_no_training_1 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_1, %p_features_1_f_1_weight, %p_features_1_f_1_bias, %b_features_1_f_1_running_mean, %b_features_1_f_1_running_var, 0.1, 1e-05), kwargs = {})Jà
+pkg.torch.onnx.name_scopesj['', 'features', 'features.1', 'features.1.f', 'features.1.f.1', '_native_batch_norm_legit_no_training_1']J˜
+pkg.torch.onnx.stack_traceÿFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 31, in forward
+    return self.f(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Ç
+	getitem_3relu_1node_relu_1"ReluJÛ
+	namespaceÂ: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.1: __main__.ConvBlock/features.1.f: torch.nn.modules.container.Sequential/features.1.f.2: torch.nn.modules.activation.ReLU/relu_1: aten.relu.defaultJ›
+pkg.torch.onnx.class_hierarchy∫['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.ConvBlock', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jà
+pkg.torch.onnx.fx_noden%relu_1 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_3,), kwargs = {})Jh
+pkg.torch.onnx.name_scopesJ['', 'features', 'features.1', 'features.1.f', 'features.1.f.2', 'relu_1']Jé
+pkg.torch.onnx.stack_traceÔFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 31, in forward
+    return self.f(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ÿ
+relu_1
+features.2.c1.0.weight
+features.2.c1.0.weight_bias	getitem_6node_Conv_208"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J∑
+	namespace©: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.2: __main__.Basic/features.2.c1: torch.nn.modules.container.Sequential/features.2.c1.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_2: aten._native_batch_norm_legit_no_training.defaultJV
+!pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJˇ
+pkg.torch.onnx.class_hierarchy‹['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.Basic', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J»
+pkg.torch.onnx.fx_node≠%_native_batch_norm_legit_no_training_2 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_2, %p_features_2_c1_1_weight, %p_features_2_c1_1_bias, %b_features_2_c1_1_running_mean, %b_features_2_c1_1_running_var, 0.1, 1e-05), kwargs = {})Jä
+pkg.torch.onnx.name_scopesl['', 'features', 'features.2', 'features.2.c1', 'features.2.c1.1', '_native_batch_norm_legit_no_training_2']Jó
+pkg.torch.onnx.stack_trace¯File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 53, in forward
+    return self.relu(self.c2(self.c1(x)) + residual)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+û
+	getitem_6relu_2node_relu_2"ReluJÒ
+	namespace„: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.2: __main__.Basic/features.2.c1: torch.nn.modules.container.Sequential/features.2.c1.2: torch.nn.modules.activation.ReLU/relu_2: aten.relu.defaultJŸ
+pkg.torch.onnx.class_hierarchy∂['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.Basic', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jà
+pkg.torch.onnx.fx_noden%relu_2 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_6,), kwargs = {})Jj
+pkg.torch.onnx.name_scopesL['', 'features', 'features.2', 'features.2.c1', 'features.2.c1.2', 'relu_2']JÆ
+pkg.torch.onnx.stack_traceèFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 53, in forward
+    return self.relu(self.c2(self.c1(x)) + residual)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ÿ
+relu_2
+features.2.c2.0.weight
+features.2.c2.0.weight_bias	getitem_9node_Conv_210"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J∑
+	namespace©: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.2: __main__.Basic/features.2.c2: torch.nn.modules.container.Sequential/features.2.c2.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_3: aten._native_batch_norm_legit_no_training.defaultJV
+!pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJˇ
+pkg.torch.onnx.class_hierarchy‹['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.Basic', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J»
+pkg.torch.onnx.fx_node≠%_native_batch_norm_legit_no_training_3 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_3, %p_features_2_c2_1_weight, %p_features_2_c2_1_bias, %b_features_2_c2_1_running_mean, %b_features_2_c2_1_running_var, 0.1, 1e-05), kwargs = {})Jä
+pkg.torch.onnx.name_scopesl['', 'features', 'features.2', 'features.2.c2', 'features.2.c2.1', '_native_batch_norm_legit_no_training_3']Jó
+pkg.torch.onnx.stack_trace¯File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 53, in forward
+    return self.relu(self.c2(self.c1(x)) + residual)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+‚
+	getitem_9
+relu_1addnode_add"AddJÑ
+	namespacew: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.2: __main__.Basic/add: aten.add.TensorJâ
+pkg.torch.onnx.class_hierarchyg['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.Basic', 'aten.add.Tensor']Jã
+pkg.torch.onnx.fx_nodeq%add : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_9, %relu_1), kwargs = {})JC
+pkg.torch.onnx.name_scopes%['', 'features', 'features.2', 'add']J“
+pkg.torch.onnx.stack_trace≥File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 53, in forward
+    return self.relu(self.c2(self.c1(x)) + residual)
+Ä
+
+addrelu_3node_relu_3"ReluJº
+	namespaceÆ: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.2: __main__.Basic/features.2.relu: torch.nn.modules.activation.ReLU/relu_3: aten.relu.defaultJ∞
+pkg.torch.onnx.class_hierarchyç['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.Basic', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JÇ
+pkg.torch.onnx.fx_nodeh%relu_3 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add,), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'features', 'features.2', 'features.2.relu', 'relu_3']Jã
+pkg.torch.onnx.stack_traceÏFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 53, in forward
+    return self.relu(self.c2(self.c1(x)) + residual)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+Ÿ
+relu_3
+features.3.c1.0.weight
+features.3.c1.0.weight_bias
+getitem_12node_Conv_212"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J∑
+	namespace©: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.3: __main__.Basic/features.3.c1: torch.nn.modules.container.Sequential/features.3.c1.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_4: aten._native_batch_norm_legit_no_training.defaultJV
+!pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJˇ
+pkg.torch.onnx.class_hierarchy‹['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.Basic', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J»
+pkg.torch.onnx.fx_node≠%_native_batch_norm_legit_no_training_4 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_4, %p_features_3_c1_1_weight, %p_features_3_c1_1_bias, %b_features_3_c1_1_running_mean, %b_features_3_c1_1_running_var, 0.1, 1e-05), kwargs = {})Jä
+pkg.torch.onnx.name_scopesl['', 'features', 'features.3', 'features.3.c1', 'features.3.c1.1', '_native_batch_norm_legit_no_training_4']Jó
+pkg.torch.onnx.stack_trace¯File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 53, in forward
+    return self.relu(self.c2(self.c1(x)) + residual)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+†
+
+getitem_12relu_4node_relu_4"ReluJÒ
+	namespace„: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.3: __main__.Basic/features.3.c1: torch.nn.modules.container.Sequential/features.3.c1.2: torch.nn.modules.activation.ReLU/relu_4: aten.relu.defaultJŸ
+pkg.torch.onnx.class_hierarchy∂['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.Basic', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jâ
+pkg.torch.onnx.fx_nodeo%relu_4 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_12,), kwargs = {})Jj
+pkg.torch.onnx.name_scopesL['', 'features', 'features.3', 'features.3.c1', 'features.3.c1.2', 'relu_4']JÆ
+pkg.torch.onnx.stack_traceèFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 53, in forward
+    return self.relu(self.c2(self.c1(x)) + residual)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+Ÿ
+relu_4
+features.3.c2.0.weight
+features.3.c2.0.weight_bias
+getitem_15node_Conv_214"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J∑
+	namespace©: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.3: __main__.Basic/features.3.c2: torch.nn.modules.container.Sequential/features.3.c2.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_5: aten._native_batch_norm_legit_no_training.defaultJV
+!pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJˇ
+pkg.torch.onnx.class_hierarchy‹['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.Basic', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J»
+pkg.torch.onnx.fx_node≠%_native_batch_norm_legit_no_training_5 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_5, %p_features_3_c2_1_weight, %p_features_3_c2_1_bias, %b_features_3_c2_1_running_mean, %b_features_3_c2_1_running_var, 0.1, 1e-05), kwargs = {})Jä
+pkg.torch.onnx.name_scopesl['', 'features', 'features.3', 'features.3.c2', 'features.3.c2.1', '_native_batch_norm_legit_no_training_5']Jó
+pkg.torch.onnx.stack_trace¯File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 53, in forward
+    return self.relu(self.c2(self.c1(x)) + residual)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Ó
+
+getitem_15
+relu_3add_1
+node_add_1"AddJÜ
+	namespacey: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.3: __main__.Basic/add_1: aten.add.TensorJâ
+pkg.torch.onnx.class_hierarchyg['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.Basic', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_1 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_15, %relu_3), kwargs = {})JE
+pkg.torch.onnx.name_scopes'['', 'features', 'features.3', 'add_1']J“
+pkg.torch.onnx.stack_trace≥File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 53, in forward
+    return self.relu(self.c2(self.c1(x)) + residual)
+Ñ
+
+add_1relu_5node_relu_5"ReluJº
+	namespaceÆ: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.3: __main__.Basic/features.3.relu: torch.nn.modules.activation.ReLU/relu_5: aten.relu.defaultJ∞
+pkg.torch.onnx.class_hierarchyç['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.Basic', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JÑ
+pkg.torch.onnx.fx_nodej%relu_5 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%add_1,), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'features', 'features.3', 'features.3.relu', 'relu_5']Jã
+pkg.torch.onnx.stack_traceÏFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 53, in forward
+    return self.relu(self.c2(self.c1(x)) + residual)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+∑
+relu_5
+features.4.f.0.weight
+features.4.f.0.weight_bias
+getitem_18node_Conv_216"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†Jπ
+	namespace´: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.4: __main__.ConvBlock/features.4.f: torch.nn.modules.container.Sequential/features.4.f.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_6: aten._native_batch_norm_legit_no_training.defaultJV
+!pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJÉ
+pkg.torch.onnx.class_hierarchy‡['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.ConvBlock', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jƒ
+pkg.torch.onnx.fx_node©%_native_batch_norm_legit_no_training_6 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_6, %p_features_4_f_1_weight, %p_features_4_f_1_bias, %b_features_4_f_1_running_mean, %b_features_4_f_1_running_var, 0.1, 1e-05), kwargs = {})Jà
+pkg.torch.onnx.name_scopesj['', 'features', 'features.4', 'features.4.f', 'features.4.f.1', '_native_batch_norm_legit_no_training_6']J˜
+pkg.torch.onnx.stack_traceÿFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 31, in forward
+    return self.f(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Ñ
+
+getitem_18relu_6node_relu_6"ReluJÛ
+	namespaceÂ: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.4: __main__.ConvBlock/features.4.f: torch.nn.modules.container.Sequential/features.4.f.2: torch.nn.modules.activation.ReLU/relu_6: aten.relu.defaultJ›
+pkg.torch.onnx.class_hierarchy∫['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.ConvBlock', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jâ
+pkg.torch.onnx.fx_nodeo%relu_6 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_18,), kwargs = {})Jh
+pkg.torch.onnx.name_scopesJ['', 'features', 'features.4', 'features.4.f', 'features.4.f.2', 'relu_6']Jé
+pkg.torch.onnx.stack_traceÔFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 31, in forward
+    return self.f(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ﬁ
+relu_6
+features.5.c1.0.weight
+features.5.c1.0.weight_bias
+getitem_21node_Conv_218"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†JΩ
+	namespaceØ: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.5: __main__.BasicPruned/features.5.c1: torch.nn.modules.container.Sequential/features.5.c1.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_7: aten._native_batch_norm_legit_no_training.defaultJV
+!pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJÖ
+pkg.torch.onnx.class_hierarchy‚['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.BasicPruned', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J»
+pkg.torch.onnx.fx_node≠%_native_batch_norm_legit_no_training_7 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_7, %p_features_5_c1_1_weight, %p_features_5_c1_1_bias, %b_features_5_c1_1_running_mean, %b_features_5_c1_1_running_var, 0.1, 1e-05), kwargs = {})Jä
+pkg.torch.onnx.name_scopesl['', 'features', 'features.5', 'features.5.c1', 'features.5.c1.1', '_native_batch_norm_legit_no_training_7']Jê
+pkg.torch.onnx.stack_traceÒFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 68, in forward
+    return self.relu(self.c2(self.c1(x)) + x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+•
+
+getitem_21relu_7node_relu_7"ReluJ˜
+	namespaceÈ: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.5: __main__.BasicPruned/features.5.c1: torch.nn.modules.container.Sequential/features.5.c1.2: torch.nn.modules.activation.ReLU/relu_7: aten.relu.defaultJﬂ
+pkg.torch.onnx.class_hierarchyº['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.BasicPruned', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jâ
+pkg.torch.onnx.fx_nodeo%relu_7 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_21,), kwargs = {})Jj
+pkg.torch.onnx.name_scopesL['', 'features', 'features.5', 'features.5.c1', 'features.5.c1.2', 'relu_7']Jß
+pkg.torch.onnx.stack_traceàFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 68, in forward
+    return self.relu(self.c2(self.c1(x)) + x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ﬁ
+relu_7
+features.5.c2.0.weight
+features.5.c2.0.weight_bias
+getitem_24node_Conv_220"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†JΩ
+	namespaceØ: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.5: __main__.BasicPruned/features.5.c2: torch.nn.modules.container.Sequential/features.5.c2.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_8: aten._native_batch_norm_legit_no_training.defaultJV
+!pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJÖ
+pkg.torch.onnx.class_hierarchy‚['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.BasicPruned', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']J»
+pkg.torch.onnx.fx_node≠%_native_batch_norm_legit_no_training_8 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_8, %p_features_5_c2_1_weight, %p_features_5_c2_1_bias, %b_features_5_c2_1_running_mean, %b_features_5_c2_1_running_var, 0.1, 1e-05), kwargs = {})Jä
+pkg.torch.onnx.name_scopesl['', 'features', 'features.5', 'features.5.c2', 'features.5.c2.1', '_native_batch_norm_legit_no_training_8']Jê
+pkg.torch.onnx.stack_traceÒFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 68, in forward
+    return self.relu(self.c2(self.c1(x)) + x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Û
+
+getitem_24
+relu_6add_2
+node_add_2"AddJå
+	namespace: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.5: __main__.BasicPruned/add_2: aten.add.TensorJè
+pkg.torch.onnx.class_hierarchym['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.BasicPruned', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_2 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_24, %relu_6), kwargs = {})JE
+pkg.torch.onnx.name_scopes'['', 'features', 'features.5', 'add_2']JÀ
+pkg.torch.onnx.stack_trace¨File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 68, in forward
+    return self.relu(self.c2(self.c1(x)) + x)
+â
+
+add_2relu_8node_relu_8"ReluJ¬
+	namespace¥: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.5: __main__.BasicPruned/features.5.relu: torch.nn.modules.activation.ReLU/relu_8: aten.relu.defaultJ∂
+pkg.torch.onnx.class_hierarchyì['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.BasicPruned', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JÑ
+pkg.torch.onnx.fx_nodej%relu_8 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%add_2,), kwargs = {})JY
+pkg.torch.onnx.name_scopes;['', 'features', 'features.5', 'features.5.relu', 'relu_8']JÑ
+pkg.torch.onnx.stack_traceÂFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 68, in forward
+    return self.relu(self.c2(self.c1(x)) + x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+∑
+relu_8
+features.6.f.0.weight
+features.6.f.0.weight_bias
+getitem_27node_Conv_222"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†Jπ
+	namespace´: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.6: __main__.ConvBlock/features.6.f: torch.nn.modules.container.Sequential/features.6.f.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_9: aten._native_batch_norm_legit_no_training.defaultJV
+!pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJÉ
+pkg.torch.onnx.class_hierarchy‡['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.ConvBlock', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']Jƒ
+pkg.torch.onnx.fx_node©%_native_batch_norm_legit_no_training_9 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_9, %p_features_6_f_1_weight, %p_features_6_f_1_bias, %b_features_6_f_1_running_mean, %b_features_6_f_1_running_var, 0.1, 1e-05), kwargs = {})Jà
+pkg.torch.onnx.name_scopesj['', 'features', 'features.6', 'features.6.f', 'features.6.f.1', '_native_batch_norm_legit_no_training_9']J˜
+pkg.torch.onnx.stack_traceÿFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 31, in forward
+    return self.f(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+Ñ
+
+getitem_27relu_9node_relu_9"ReluJÛ
+	namespaceÂ: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.6: __main__.ConvBlock/features.6.f: torch.nn.modules.container.Sequential/features.6.f.2: torch.nn.modules.activation.ReLU/relu_9: aten.relu.defaultJ›
+pkg.torch.onnx.class_hierarchy∫['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.ConvBlock', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jâ
+pkg.torch.onnx.fx_nodeo%relu_9 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_27,), kwargs = {})Jh
+pkg.torch.onnx.name_scopesJ['', 'features', 'features.6', 'features.6.f', 'features.6.f.2', 'relu_9']Jé
+pkg.torch.onnx.stack_traceÔFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 31, in forward
+    return self.f(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+”
+relu_9
+features.7.f.0.0.weight
+features.7.f.0.0.weight_bias
+getitem_30node_Conv_224"Conv*
+kernel_shape@@†*
+groupH†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†JÏ
+	namespaceﬁ: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.7: __main__.DWS/features.7.f: torch.nn.modules.container.Sequential/features.7.f.0: torch.nn.modules.container.Sequential/features.7.f.0.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_10: aten._native_batch_norm_legit_no_training.defaultJV
+!pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJ¶
+pkg.torch.onnx.class_hierarchyÉ['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.DWS', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']JŒ
+pkg.torch.onnx.fx_node≥%_native_batch_norm_legit_no_training_10 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_10, %p_features_7_f_0_1_weight, %p_features_7_f_0_1_bias, %b_features_7_f_0_1_running_mean, %b_features_7_f_0_1_running_var, 0.1, 1e-05), kwargs = {})Jù
+pkg.torch.onnx.name_scopes['', 'features', 'features.7', 'features.7.f', 'features.7.f.0', 'features.7.f.0.1', '_native_batch_norm_legit_no_training_10']Jö
+pkg.torch.onnx.stack_trace˚File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 82, in forward
+    return self.f(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ï
+
+getitem_30relu_10node_relu_10"ReluJ¶
+	namespaceò: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.7: __main__.DWS/features.7.f: torch.nn.modules.container.Sequential/features.7.f.0: torch.nn.modules.container.Sequential/features.7.f.0.2: torch.nn.modules.activation.ReLU/relu_10: aten.relu.defaultJÄ
+pkg.torch.onnx.class_hierarchy›['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.DWS', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jä
+pkg.torch.onnx.fx_nodep%relu_10 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_30,), kwargs = {})J}
+pkg.torch.onnx.name_scopes_['', 'features', 'features.7', 'features.7.f', 'features.7.f.0', 'features.7.f.0.2', 'relu_10']J±
+pkg.torch.onnx.stack_traceíFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 82, in forward
+    return self.f(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+‘
+relu_10
+features.7.f.1.0.weight
+features.7.f.1.0.weight_bias
+getitem_33node_Conv_226"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@ @ @ @ †JÏ
+	namespaceﬁ: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.7: __main__.DWS/features.7.f: torch.nn.modules.container.Sequential/features.7.f.1: torch.nn.modules.container.Sequential/features.7.f.1.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_11: aten._native_batch_norm_legit_no_training.defaultJV
+!pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJ¶
+pkg.torch.onnx.class_hierarchyÉ['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.DWS', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']JŒ
+pkg.torch.onnx.fx_node≥%_native_batch_norm_legit_no_training_11 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_11, %p_features_7_f_1_1_weight, %p_features_7_f_1_1_bias, %b_features_7_f_1_1_running_mean, %b_features_7_f_1_1_running_var, 0.1, 1e-05), kwargs = {})Jù
+pkg.torch.onnx.name_scopes['', 'features', 'features.7', 'features.7.f', 'features.7.f.1', 'features.7.f.1.1', '_native_batch_norm_legit_no_training_11']Jö
+pkg.torch.onnx.stack_trace˚File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 82, in forward
+    return self.f(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ï
+
+getitem_33relu_11node_relu_11"ReluJ¶
+	namespaceò: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.7: __main__.DWS/features.7.f: torch.nn.modules.container.Sequential/features.7.f.1: torch.nn.modules.container.Sequential/features.7.f.1.2: torch.nn.modules.activation.ReLU/relu_11: aten.relu.defaultJÄ
+pkg.torch.onnx.class_hierarchy›['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.DWS', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jä
+pkg.torch.onnx.fx_nodep%relu_11 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_33,), kwargs = {})J}
+pkg.torch.onnx.name_scopes_['', 'features', 'features.7', 'features.7.f', 'features.7.f.1', 'features.7.f.1.2', 'relu_11']J±
+pkg.torch.onnx.stack_traceíFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 82, in forward
+    return self.f(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+‘
+relu_11
+features.8.f.0.0.weight
+features.8.f.0.0.weight_bias
+getitem_36node_Conv_228"Conv*
+kernel_shape@@†*
+groupP†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†JÏ
+	namespaceﬁ: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.8: __main__.DWS/features.8.f: torch.nn.modules.container.Sequential/features.8.f.0: torch.nn.modules.container.Sequential/features.8.f.0.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_12: aten._native_batch_norm_legit_no_training.defaultJV
+!pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJ¶
+pkg.torch.onnx.class_hierarchyÉ['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.DWS', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']JŒ
+pkg.torch.onnx.fx_node≥%_native_batch_norm_legit_no_training_12 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_12, %p_features_8_f_0_1_weight, %p_features_8_f_0_1_bias, %b_features_8_f_0_1_running_mean, %b_features_8_f_0_1_running_var, 0.1, 1e-05), kwargs = {})Jù
+pkg.torch.onnx.name_scopes['', 'features', 'features.8', 'features.8.f', 'features.8.f.0', 'features.8.f.0.1', '_native_batch_norm_legit_no_training_12']Jö
+pkg.torch.onnx.stack_trace˚File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 82, in forward
+    return self.f(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ï
+
+getitem_36relu_12node_relu_12"ReluJ¶
+	namespaceò: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.8: __main__.DWS/features.8.f: torch.nn.modules.container.Sequential/features.8.f.0: torch.nn.modules.container.Sequential/features.8.f.0.2: torch.nn.modules.activation.ReLU/relu_12: aten.relu.defaultJÄ
+pkg.torch.onnx.class_hierarchy›['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.DWS', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jä
+pkg.torch.onnx.fx_nodep%relu_12 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_36,), kwargs = {})J}
+pkg.torch.onnx.name_scopes_['', 'features', 'features.8', 'features.8.f', 'features.8.f.0', 'features.8.f.0.2', 'relu_12']J±
+pkg.torch.onnx.stack_traceíFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 82, in forward
+    return self.f(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+‘
+relu_12
+features.8.f.1.0.weight
+features.8.f.1.0.weight_bias
+getitem_39node_Conv_230"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@ @ @ @ †JÏ
+	namespaceﬁ: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.8: __main__.DWS/features.8.f: torch.nn.modules.container.Sequential/features.8.f.1: torch.nn.modules.container.Sequential/features.8.f.1.1: torch.nn.modules.batchnorm.BatchNorm2d/_native_batch_norm_legit_no_training_13: aten._native_batch_norm_legit_no_training.defaultJV
+!pkg.onnxscript.rewriter.rule_name1FuseBatchNormIntoConv, RemoveOptionalBiasFromConvJ¶
+pkg.torch.onnx.class_hierarchyÉ['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.DWS', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm2d', 'aten._native_batch_norm_legit_no_training.default']JŒ
+pkg.torch.onnx.fx_node≥%_native_batch_norm_legit_no_training_13 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv2d_13, %p_features_8_f_1_1_weight, %p_features_8_f_1_1_bias, %b_features_8_f_1_1_running_mean, %b_features_8_f_1_1_running_var, 0.1, 1e-05), kwargs = {})Jù
+pkg.torch.onnx.name_scopes['', 'features', 'features.8', 'features.8.f', 'features.8.f.1', 'features.8.f.1.1', '_native_batch_norm_legit_no_training_13']Jö
+pkg.torch.onnx.stack_trace˚File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 82, in forward
+    return self.f(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ï
+
+getitem_39relu_13node_relu_13"ReluJ¶
+	namespaceò: __main__.ModeloPruned/features: torch.nn.modules.container.Sequential/features.8: __main__.DWS/features.8.f: torch.nn.modules.container.Sequential/features.8.f.1: torch.nn.modules.container.Sequential/features.8.f.1.2: torch.nn.modules.activation.ReLU/relu_13: aten.relu.defaultJÄ
+pkg.torch.onnx.class_hierarchy›['__main__.ModeloPruned', 'torch.nn.modules.container.Sequential', '__main__.DWS', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jä
+pkg.torch.onnx.fx_nodep%relu_13 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_39,), kwargs = {})J}
+pkg.torch.onnx.name_scopes_['', 'features', 'features.8', 'features.8.f', 'features.8.f.1', 'features.8.f.1.2', 'relu_13']J±
+pkg.torch.onnx.stack_traceíFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 107, in forward
+    x = self.features(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 82, in forward
+    return self.f(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+∑
+relu_13
+avg_pool2dnode_avg_pool2d"AveragePool*
+kernel_shape@@†*
+count_include_pad†*
+strides@@†*
+auto_pad"NOTSET†*
+pads@ @ @ @ †*
+	ceil_mode †Jq
+	namespaced: __main__.ModeloPruned/pool: torch.nn.modules.pooling.AvgPool2d/avg_pool2d: aten.avg_pool2d.defaultJ|
+pkg.torch.onnx.class_hierarchyZ['__main__.ModeloPruned', 'torch.nn.modules.pooling.AvgPool2d', 'aten.avg_pool2d.default']J†
+pkg.torch.onnx.fx_nodeÖ%avg_pool2d : [num_users=1] = call_function[target=torch.ops.aten.avg_pool2d.default](args = (%relu_13, [2, 2], [2, 2]), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'pool', 'avg_pool2d']J¥
+pkg.torch.onnx.stack_traceïFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 108, in forward
+    x = self.pool(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\pooling.py", line 779, in forward
+    return F.avg_pool2d(
+¨
+
+avg_pool2d
+val_160view	node_view"Reshape*
+	allowzero†J<
+	namespace/: __main__.ModeloPruned/view: aten.view.defaultJP
+pkg.torch.onnx.class_hierarchy.['__main__.ModeloPruned', 'aten.view.default']Jè
+pkg.torch.onnx.fx_nodeu%view : [num_users=1] = call_function[target=torch.ops.aten.view.default](args = (%avg_pool2d, [1, 80]), kwargs = {})J*
+pkg.torch.onnx.name_scopes['', 'view']Jö
+pkg.torch.onnx.stack_trace|File "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 109, in forward
+    x = torch.flatten(x, 1)
+ˆ
+view
+	fc.weight
+fc.biaslogitsnode_linear"Gemm*
+transA †*
+transB†*
+alpha  Ä?†*
+beta  Ä?†Jc
+	namespaceV: __main__.ModeloPruned/fc: torch.nn.modules.linear.Linear/linear: aten.linear.defaultJt
+pkg.torch.onnx.class_hierarchyR['__main__.ModeloPruned', 'torch.nn.modules.linear.Linear', 'aten.linear.default']Jü
+pkg.torch.onnx.fx_nodeÑ%linear : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%view, %p_fc_weight, %p_fc_bias), kwargs = {})J2
+pkg.torch.onnx.name_scopes['', 'fc', 'linear']JŒ
+pkg.torch.onnx.stack_traceØFile "C:\Users\middlesoft\AppData\Local\Temp\ipykernel_24984\195113636.py", line 110, in forward
+    return self.fc(x)
+  File "C:\Users\middlesoft\anaconda3\envs\env_anaconda_shareable\Lib\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+main_graph*g
+Bfeatures.0.0.weightj'
+locationstudent_plata_qat.onnx.dataj
+offset0j
+length1080p*nHBfeatures.7.f.0.0.weightj'
+locationstudent_plata_qat.onnx.dataj
+offset1080j
+length2592p*nPBfeatures.8.f.0.0.weightj'
+locationstudent_plata_qat.onnx.dataj
+offset3672j
+length2880p*WdBfc.biasj'
+locationstudent_plata_qat.onnx.dataj
+offset6552j
+length400p*l
+Bfeatures.1.f.0.weightj'
+locationstudent_plata_qat.onnx.dataj
+offset6952j
+length7200p*oBfeatures.2.c1.0.weightj'
+locationstudent_plata_qat.onnx.dataj
+offset14152j
+length14400p*oBfeatures.2.c2.0.weightj'
+locationstudent_plata_qat.onnx.dataj
+offset28552j
+length14400p*oBfeatures.3.c1.0.weightj'
+locationstudent_plata_qat.onnx.dataj
+offset42952j
+length14400p*oBfeatures.3.c2.0.weightj'
+locationstudent_plata_qat.onnx.dataj
+offset57352j
+length14400p*n&Bfeatures.4.f.0.weightj'
+locationstudent_plata_qat.onnx.dataj
+offset71752j
+length27360p*o(&Bfeatures.5.c1.0.weightj'
+locationstudent_plata_qat.onnx.dataj
+offset99112j
+length54720p*p&(Bfeatures.5.c2.0.weightj'
+locationstudent_plata_qat.onnx.dataj
+offset153832j
+length54720p*oH&Bfeatures.6.f.0.weightj'
+locationstudent_plata_qat.onnx.dataj
+offset208552j
+length98496p*qPHBfeatures.7.f.1.0.weightj'
+locationstudent_plata_qat.onnx.dataj
+offset307048j
+length23040p*qPPBfeatures.8.f.1.0.weightj'
+locationstudent_plata_qat.onnx.dataj
+offset330088j
+length25600p*_dPB	fc.weightj'
+locationstudent_plata_qat.onnx.dataj
+offset355688j
+length32000p*Bval_160J       P       *H
+Bfeatures.0.0.weight_biasJ(åƒ≈>è??¶d*?«Ë.?¥¬˚æ›?ª…_øIòX?P∑F?!≠|<*rBfeatures.1.f.0.weight_biasJP£oŸ??L|ë?ﬁÎá?hTq>2»=J∂x?Æí†?◊òbø+o?1ΩÏ%Â?√‚d?`¬§<∞/a=òôIæ∏ó?l~>ó≠É=’?*sBfeatures.2.c1.0.weight_biasJPg≈>Î™ >o&=±N?{ËIæîñ>€<‚æ…§><îü=/–W>lù»?öD$øónøP$?ı¶ßæá¸øÊÓú?!ã;?Ã·V?Ísc?*sBfeatures.2.c2.0.weight_biasJPﬂaç>˙–é> ıNæÜe ?={+? ∑º?›í? k˙ºl§ÃΩÀ¸9ø¿úˇæ¡7æqùñ>C¸‘?Ï¥®?6Å<ø9òë>≥ª?Õ≤õ>JlQæ*sBfeatures.3.c1.0.weight_biasJPPÀô?ÿÛ†?¯z>Fƒ>Î|#æﬂGÇæé§æ–™V=2Uøp®ØøFÈI?NüOæ>1>	z?—ôCæ5?ê&’º∑â¿>ıø*4≠?*sBfeatures.3.c2.0.weight_biasJP,ı8?›">@;·æÓWø∆ã=0yé?k=≈?¢6ø0Ò <√	?PBø¬Ÿ>'ø-=¡>‡‘»>i≥j>å#ø‡§Î>∏ä?¡Äæ*ª&Bfeatures.4.f.0.weight_biasJòÁÍ€>ô¡Ë?∆>◊>∑¬øf.î?ı|?AW:=€¡s?kŸ%@áR?‡WØ=”	”?òoﬁ<Ä. æxr^=TVÅæ‡|?ú\Ñ>ê…d<æ‹?ÚË∏?Br?rU'ø¢∑”>¸??ìíMø(@X>mÊ◊=&†”øDz‹>a4=¶_äæTº≤æd)ò>“"?zÅ±?> @7@*ƒ(Bfeatures.5.c1.0.weight_biasJ†— >Ú∆áæ∏4ú=`o°ª÷ë`?pN?áä ?∞‘#?ã#æZSa>Á=´>YDL?D§?¨ÒæôÊ?¨&°ø˛h?„É?îêøö8Xøxª˜>∂
+£æ¢≤æÔXÇ?åÿ¸>öRo>¨-©=M=[?9ıü>tDrΩ‚q©æ‹≥ì?Äü<˙ãÅæÉWì>>÷à=Ì?*Ñ7?xâΩ1uø*º&Bfeatures.5.c2.0.weight_biasJò(	?&^æ…Ç>úH“æ“-5>#ó?C:!øN$∏>¨Ö>≥>Vb?ôïÄæH@æd?∏˘TæoI?@›≠=“é0ø†¶√>ÇÕäæU ?NØ?Ì)Sø≤¥@∞M⁄<À;
+ø∏∫<Qˇ>ë•éæ–IàΩ¨„A?9{°æ˝F>„î∏?àÁ∏æHé®æV ÜææÀˇ>*lHBfeatures.6.f.0.weight_biasj'
+locationstudent_plata_qat.onnx.dataj
+offset387688j
+length288p*nHBfeatures.7.f.0.0.weight_biasj'
+locationstudent_plata_qat.onnx.dataj
+offset387976j
+length288p*nPBfeatures.7.f.1.0.weight_biasj'
+locationstudent_plata_qat.onnx.dataj
+offset388264j
+length320p*nPBfeatures.8.f.0.0.weight_biasj'
+locationstudent_plata_qat.onnx.dataj
+offset388584j
+length320p*nPBfeatures.8.f.1.0.weight_biasj'
+locationstudent_plata_qat.onnx.dataj
+offset388904j
+length320pZ≈
+input
+
+
+
+ 
+ "=
+/pkg.torch.export.graph_signature.InputSpec.kind
+USER_INPUT"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"&
+!pkg.torch.onnx.original_node_namexbÜ
+logits
+
+
+d"?
+0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT"+
+!pkg.torch.onnx.original_node_namelinearj-
+features.0.0.weight
+
+
+
+
+
+j1
+features.7.f.0.0.weight
+
+H
+
+
+j1
+features.8.f.0.0.weight
+
+P
+
+
+j¬
+fc.bias
+
+
+d"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone".
+!pkg.torch.onnx.original_node_name	p_fc_biasj/
+features.1.f.0.weight
+
+
+
+
+
+j0
+features.2.c1.0.weight
+
+
+
+
+j0
+features.2.c2.0.weight
+
+
+
+
+j0
+features.3.c1.0.weight
+
+
+
+
+j0
+features.3.c2.0.weight
+
+
+
+
+j/
+features.4.f.0.weight
+
+&
+
+
+j0
+features.5.c1.0.weight
+
+(
+&
+
+j0
+features.5.c2.0.weight
+
+&
+(
+
+j/
+features.6.f.0.weight
+
+H
+&
+
+j1
+features.7.f.1.0.weight
+
+P
+H
+
+j1
+features.8.f.1.0.weight
+
+P
+P
+
+j 
+	fc.weight
+
+d
+P"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"0
+!pkg.torch.onnx.original_node_namep_fc_weightjU
+val_160
+
+
+">
+$pkg.onnxscript.optimizer.folded_from['val_158', 'val_159']j&
+features.0.0.weight_bias
+
+
+
+j(
+features.1.f.0.weight_bias
+
+
+j)
+features.2.c1.0.weight_bias
+
+
+j)
+features.2.c2.0.weight_bias
+
+
+j)
+features.3.c1.0.weight_bias
+
+
+j)
+features.3.c2.0.weight_bias
+
+
+j(
+features.4.f.0.weight_bias
+
+
+&j)
+features.5.c1.0.weight_bias
+
+
+(j)
+features.5.c2.0.weight_bias
+
+
+&j(
+features.6.f.0.weight_bias
+
+
+Hj*
+features.7.f.0.0.weight_bias
+
+
+Hj*
+features.7.f.1.0.weight_bias
+
+
+Pj*
+features.8.f.0.0.weight_bias
+
+
+Pj*
+features.8.f.1.0.weight_bias
+
+
+Pj!
+getitem
+
+
+
+
+ 
+ j
+relu
+
+
+
+
+ 
+ j#
+	getitem_3
+
+
+
+
+j 
+relu_1
+
+
+
+
+j#
+	getitem_6
+
+
+
+
+j 
+relu_2
+
+
+
+
+j#
+	getitem_9
+
+
+
+
+j
+add
+
+
+
+
+j 
+relu_3
+
+
+
+
+j$
+
+getitem_12
+
+
+
+
+j 
+relu_4
+
+
+
+
+j$
+
+getitem_15
+
+
+
+
+j
+add_1
+
+
+
+
+j 
+relu_5
+
+
+
+
+j$
+
+getitem_18
+
+
+&
+
+j 
+relu_6
+
+
+&
+
+j$
+
+getitem_21
+
+
+(
+
+j 
+relu_7
+
+
+(
+
+j$
+
+getitem_24
+
+
+&
+
+j
+add_2
+
+
+&
+
+j 
+relu_8
+
+
+&
+
+j$
+
+getitem_27
+
+
+H
+
+j 
+relu_9
+
+
+H
+
+j$
+
+getitem_30
+
+
+H
+
+j!
+relu_10
+
+
+H
+
+j$
+
+getitem_33
+
+
+P
+
+j!
+relu_11
+
+
+P
+
+j$
+
+getitem_36
+
+
+P
+
+j!
+relu_12
+
+
+P
+
+j$
+
+getitem_39
+
+
+P
+
+j!
+relu_13
+
+
+P
+
+j$
+
+avg_pool2d
+
+
+P
+
+j
+view
+
+
+PÇ˛6
+0pkg.torch.export.ExportedProgram.graph_signature…6
+# inputs
+p_features_0_0_weight: PARAMETER target='features.0.0.weight'
+p_features_0_1_weight: PARAMETER target='features.0.1.weight'
+p_features_0_1_bias: PARAMETER target='features.0.1.bias'
+p_features_1_f_0_weight: PARAMETER target='features.1.f.0.weight'
+p_features_1_f_1_weight: PARAMETER target='features.1.f.1.weight'
+p_features_1_f_1_bias: PARAMETER target='features.1.f.1.bias'
+p_features_2_c1_0_weight: PARAMETER target='features.2.c1.0.weight'
+p_features_2_c1_1_weight: PARAMETER target='features.2.c1.1.weight'
+p_features_2_c1_1_bias: PARAMETER target='features.2.c1.1.bias'
+p_features_2_c2_0_weight: PARAMETER target='features.2.c2.0.weight'
+p_features_2_c2_1_weight: PARAMETER target='features.2.c2.1.weight'
+p_features_2_c2_1_bias: PARAMETER target='features.2.c2.1.bias'
+p_features_3_c1_0_weight: PARAMETER target='features.3.c1.0.weight'
+p_features_3_c1_1_weight: PARAMETER target='features.3.c1.1.weight'
+p_features_3_c1_1_bias: PARAMETER target='features.3.c1.1.bias'
+p_features_3_c2_0_weight: PARAMETER target='features.3.c2.0.weight'
+p_features_3_c2_1_weight: PARAMETER target='features.3.c2.1.weight'
+p_features_3_c2_1_bias: PARAMETER target='features.3.c2.1.bias'
+p_features_4_f_0_weight: PARAMETER target='features.4.f.0.weight'
+p_features_4_f_1_weight: PARAMETER target='features.4.f.1.weight'
+p_features_4_f_1_bias: PARAMETER target='features.4.f.1.bias'
+p_features_5_c1_0_weight: PARAMETER target='features.5.c1.0.weight'
+p_features_5_c1_1_weight: PARAMETER target='features.5.c1.1.weight'
+p_features_5_c1_1_bias: PARAMETER target='features.5.c1.1.bias'
+p_features_5_c2_0_weight: PARAMETER target='features.5.c2.0.weight'
+p_features_5_c2_1_weight: PARAMETER target='features.5.c2.1.weight'
+p_features_5_c2_1_bias: PARAMETER target='features.5.c2.1.bias'
+p_features_6_f_0_weight: PARAMETER target='features.6.f.0.weight'
+p_features_6_f_1_weight: PARAMETER target='features.6.f.1.weight'
+p_features_6_f_1_bias: PARAMETER target='features.6.f.1.bias'
+p_features_7_f_0_0_weight: PARAMETER target='features.7.f.0.0.weight'
+p_features_7_f_0_1_weight: PARAMETER target='features.7.f.0.1.weight'
+p_features_7_f_0_1_bias: PARAMETER target='features.7.f.0.1.bias'
+p_features_7_f_1_0_weight: PARAMETER target='features.7.f.1.0.weight'
+p_features_7_f_1_1_weight: PARAMETER target='features.7.f.1.1.weight'
+p_features_7_f_1_1_bias: PARAMETER target='features.7.f.1.1.bias'
+p_features_8_f_0_0_weight: PARAMETER target='features.8.f.0.0.weight'
+p_features_8_f_0_1_weight: PARAMETER target='features.8.f.0.1.weight'
+p_features_8_f_0_1_bias: PARAMETER target='features.8.f.0.1.bias'
+p_features_8_f_1_0_weight: PARAMETER target='features.8.f.1.0.weight'
+p_features_8_f_1_1_weight: PARAMETER target='features.8.f.1.1.weight'
+p_features_8_f_1_1_bias: PARAMETER target='features.8.f.1.1.bias'
+p_fc_weight: PARAMETER target='fc.weight'
+p_fc_bias: PARAMETER target='fc.bias'
+b_features_0_1_running_mean: BUFFER target='features.0.1.running_mean' persistent=True
+b_features_0_1_running_var: BUFFER target='features.0.1.running_var' persistent=True
+b_features_0_1_num_batches_tracked: BUFFER target='features.0.1.num_batches_tracked' persistent=True
+b_features_1_f_1_running_mean: BUFFER target='features.1.f.1.running_mean' persistent=True
+b_features_1_f_1_running_var: BUFFER target='features.1.f.1.running_var' persistent=True
+b_features_1_f_1_num_batches_tracked: BUFFER target='features.1.f.1.num_batches_tracked' persistent=True
+b_features_2_c1_1_running_mean: BUFFER target='features.2.c1.1.running_mean' persistent=True
+b_features_2_c1_1_running_var: BUFFER target='features.2.c1.1.running_var' persistent=True
+b_features_2_c1_1_num_batches_tracked: BUFFER target='features.2.c1.1.num_batches_tracked' persistent=True
+b_features_2_c2_1_running_mean: BUFFER target='features.2.c2.1.running_mean' persistent=True
+b_features_2_c2_1_running_var: BUFFER target='features.2.c2.1.running_var' persistent=True
+b_features_2_c2_1_num_batches_tracked: BUFFER target='features.2.c2.1.num_batches_tracked' persistent=True
+b_features_3_c1_1_running_mean: BUFFER target='features.3.c1.1.running_mean' persistent=True
+b_features_3_c1_1_running_var: BUFFER target='features.3.c1.1.running_var' persistent=True
+b_features_3_c1_1_num_batches_tracked: BUFFER target='features.3.c1.1.num_batches_tracked' persistent=True
+b_features_3_c2_1_running_mean: BUFFER target='features.3.c2.1.running_mean' persistent=True
+b_features_3_c2_1_running_var: BUFFER target='features.3.c2.1.running_var' persistent=True
+b_features_3_c2_1_num_batches_tracked: BUFFER target='features.3.c2.1.num_batches_tracked' persistent=True
+b_features_4_f_1_running_mean: BUFFER target='features.4.f.1.running_mean' persistent=True
+b_features_4_f_1_running_var: BUFFER target='features.4.f.1.running_var' persistent=True
+b_features_4_f_1_num_batches_tracked: BUFFER target='features.4.f.1.num_batches_tracked' persistent=True
+b_features_5_c1_1_running_mean: BUFFER target='features.5.c1.1.running_mean' persistent=True
+b_features_5_c1_1_running_var: BUFFER target='features.5.c1.1.running_var' persistent=True
+b_features_5_c1_1_num_batches_tracked: BUFFER target='features.5.c1.1.num_batches_tracked' persistent=True
+b_features_5_c2_1_running_mean: BUFFER target='features.5.c2.1.running_mean' persistent=True
+b_features_5_c2_1_running_var: BUFFER target='features.5.c2.1.running_var' persistent=True
+b_features_5_c2_1_num_batches_tracked: BUFFER target='features.5.c2.1.num_batches_tracked' persistent=True
+b_features_6_f_1_running_mean: BUFFER target='features.6.f.1.running_mean' persistent=True
+b_features_6_f_1_running_var: BUFFER target='features.6.f.1.running_var' persistent=True
+b_features_6_f_1_num_batches_tracked: BUFFER target='features.6.f.1.num_batches_tracked' persistent=True
+b_features_7_f_0_1_running_mean: BUFFER target='features.7.f.0.1.running_mean' persistent=True
+b_features_7_f_0_1_running_var: BUFFER target='features.7.f.0.1.running_var' persistent=True
+b_features_7_f_0_1_num_batches_tracked: BUFFER target='features.7.f.0.1.num_batches_tracked' persistent=True
+b_features_7_f_1_1_running_mean: BUFFER target='features.7.f.1.1.running_mean' persistent=True
+b_features_7_f_1_1_running_var: BUFFER target='features.7.f.1.1.running_var' persistent=True
+b_features_7_f_1_1_num_batches_tracked: BUFFER target='features.7.f.1.1.num_batches_tracked' persistent=True
+b_features_8_f_0_1_running_mean: BUFFER target='features.8.f.0.1.running_mean' persistent=True
+b_features_8_f_0_1_running_var: BUFFER target='features.8.f.0.1.running_var' persistent=True
+b_features_8_f_0_1_num_batches_tracked: BUFFER target='features.8.f.0.1.num_batches_tracked' persistent=True
+b_features_8_f_1_1_running_mean: BUFFER target='features.8.f.1.1.running_mean' persistent=True
+b_features_8_f_1_1_running_var: BUFFER target='features.8.f.1.1.running_var' persistent=True
+b_features_8_f_1_1_num_batches_tracked: BUFFER target='features.8.f.1.1.num_batches_tracked' persistent=True
+x: USER_INPUT
+
+# outputs
+linear: USER_OUTPUT
+Ç8
+2pkg.torch.export.ExportedProgram.range_constraints{}B
+ 
