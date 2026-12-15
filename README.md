@@ -25,6 +25,16 @@ La entrega del equipo incluye **Bronce, Student Plata Pruned 10ch y Oro**. Los t
 
 **Student plata pruned 10 ch** tiene el menor score entre los modelos habilitados para la competencia. Para participar hay que cumplir la fila de Bronce, que exige al menos 63 % de accuracy int8. [Enunciado](ENUNCIADO.md)
 
+### Experimento 1: ResNet-56 de ancho reducido
+
+En el [notebook `2-resnet56_w6`](src/notebooks/2-resnet56_w6.ipynb) se redujeron los anchos de la ResNet-56 de `(16, 32, 64)` a `(6, 12, 24)` y se entrenó durante 200 épocas. La accuracy final de validación fue **62,56 %**. En la evaluación del ONNX sobre test obtuvo **61,59 % float** y **60,43 % int8**.
+
+| Pesos `.espdl` | Pico de activaciones | MACs | Accuracy float | Accuracy int8 | Score | Niveles |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 225,2 KB | 18 KB | 17,79 M | 61,59 % | 60,43 % | 0,1894 | Ninguno |
+
+La reducción de canales mantuvo los MACs y las activaciones dentro del límite de Bronce, pero el archivo de pesos superó el máximo de 160 KiB y la accuracy int8 quedó por debajo del 63 % requerido. Por eso el experimento no alcanza Bronce y se descartó como candidato de entrega.
+
 ## Datos y entrenamiento
 
 `datos.py` carga CIFAR-100 y fija la normalización y la partición de 45.000 imágenes de entrenamiento y 5.000 de validación. Los tres estudiantes se entrenaron por destilación desde el checkpoint ResNet-56 provisto por la cátedra. [Datos](src/datos.py) · [Checkpoint base](src/baseline_resnet56.pth)
