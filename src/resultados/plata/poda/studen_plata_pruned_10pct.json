@@ -1,0 +1,17 @@
+{
+  "modelo": "student_plata_pruned_10pct.onnx",
+  "parametros": 100632,
+  "macs": 7281408,
+  "pico_activaciones_bytes": 15360,
+  "pico_en": "Conv /features/features.1/f/f.0/Conv",
+  "pesos_bytes": 124992,
+  "acc_int8": 0.6304,
+  "acc_float": 0.6342,
+  "niveles": [
+    "Bronce",
+    "Plata"
+  ],
+  "nivel": "Plata",
+  "compite": true,
+  "score": 0.09326326750449646
+}
