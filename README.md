@@ -15,15 +15,15 @@ Debe poder correr en un ESP32-S3.
 
 ## Modelos de entrega
 
-La entrega del equipo incluye **Bronce, Plata v2 y Oro**. Los tres resultados corresponden a la evaluación oficial en CPU sobre las 10.000 imágenes de test de CIFAR-100.
+La entrega del equipo incluye **Bronce, Student Plata Pruned 10ch y Oro**. Los tres resultados corresponden a la evaluación oficial en CPU sobre las 10.000 imágenes de test de CIFAR-100.
 
 | Modelo ONNX | Accuracy int8 | Tamaño `.espdl` | Pico de activaciones | MACs | Score | Niveles que cumple | Métricas |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | [Bronce](src/resultados/student_bronce.onnx) | 66,66 % | 147,5 KiB | 24 KiB | 17.690.112 | 0,1480 | Bronce | [JSON](src/resultados/student_bronce.json) |
-| [Plata v2](src/resultados/plata/v2/student_plata.onnx) | 63,12 % | 125,6 KiB | 15 KiB | 7.338.880 | 0,0954 | Bronce y Plata | [JSON](src/resultados/plata/v2/student_plata.json) |
+| [Student plata pruned 10 ch](src/notebooks/salidas_pruning/student_plata_pruned_10pct.onnx) | 63,04 % | 100,6 KiB | 15 KiB | 7.28 M | 0,0933 | Bronce y Plata | [JSON](src/resultados/plata/v2/student_plata.json) |
 | [Oro](src/resultados/oro/v2/student_oro.onnx) | 55,86 % | 61,5 KiB | 16 KiB | 1.813.760 | 0,0396 | Oro | [JSON](src/resultados/oro/v2/student_oro.json) |
 
-**Plata v2** tiene el menor score entre los modelos habilitados para la competencia. Para participar hay que cumplir la fila de Bronce, que exige al menos 63 % de accuracy int8. [Enunciado](ENUNCIADO.md)
+**Student plata pruned 10 ch** tiene el menor score entre los modelos habilitados para la competencia. Para participar hay que cumplir la fila de Bronce, que exige al menos 63 % de accuracy int8. [Enunciado](ENUNCIADO.md)
 
 ## Datos y entrenamiento
 
@@ -31,7 +31,6 @@ La entrega del equipo incluye **Bronce, Plata v2 y Oro**. Los tres resultados co
 
 - **Bronce.** La arquitectura y la receta de entrenamiento están documentadas en su notebook. El checkpoint y el log quedan en `src/resultados/`. [Notebook de Bronce](src/notebooks/3-student.ipynb) · [Log de Bronce](src/resultados/student_bronce.log.json)
 - **Plata v2.** Agrega un bloque residual a resolución 16×16 respecto de Plata v1. La primera versión obtuvo 61,01 % de accuracy int8 y queda como referencia del experimento. La configuración `student_plata` está registrada en `modelos.py`. [Notebook de Plata](src/notebooks/4-candidato-plata.ipynb) · [Log de Plata v2](src/resultados/plata/v2/student_plata.log.json) · [Métricas de Plata v1](src/resultados/plata/v1/student_plata_eval_final.json)
-
 ### Oro
 
 El estudiante toma como referencia la arquitectura factorizada anterior, que obtuvo 55,45 % de accuracy int8. Agrega un bloque residual de 40 canales a resolución 8×8 y amplía de 80 a 96 canales la última capa antes del clasificador. Se entrena desde una inicialización nueva con destilación desacoplada, que transfiere información de la clase correcta y de las alternativas. [Paper de DKD](https://arxiv.org/abs/2203.08679)
@@ -44,8 +43,10 @@ El notebook parte de **Plata v2** (63,12 % de accuracy int8, 7,34 M MACs y score
 
 1. **Poda del canal 25:** elimina ese canal de la transición de 40 a 80 y ajusta las capas depthwise, pointwise y la normalización asociadas.
 2. **Poda del 10 %:** usa Torch-Pruning y magnitud L1 para retirar 8 de los 80 canales de la capa `features.6.f.0`; comprueba la estructura, hace fine-tuning por hasta 50 épocas y exporta ONNX.
+3. **Poda del 20%**: luego de obtener un buen resultado con la poda del 10% se intentó seguir podando el modelo pero al tener ya una accuracy de 63,04% las pruebas subsiguientes hicieron que siempre se pierda precisión, dejando al modelo por fuera de lo que se considera como un modelo de bronce. Las pruebas se dejan en el repositorio.
 
-Finalmente, el notebook evalúa los modelos exportados con el evaluador del proyecto y compara tamaño, memoria pico, MACs, accuracy int8 y score. Los resultados informados por el notebook son:
+
+El notebook evalúa los modelos exportados con el evaluador del proyecto y compara tamaño, memoria pico, MACs, accuracy int8 y score. Los resultados informados por el notebook son:
 
 | Variante | Pesos | Pico de activaciones | MACs | Accuracy int8 | Score |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -55,6 +56,18 @@ Finalmente, el notebook evalúa los modelos exportados con el evaluador del proy
 | Poda estructurada, 16 canales (20 %) | 97,5 KB | 15,0 KB | 7,15 M | 62,38 % | 0,0911 |
 
 La poda del 10 % reduce ligeramente el tamaño y los MACs, mejora el score informado y conserva el umbral de Bronce (63 % de accuracy int8). La poda del 20 % reduce aún más los parámetros y los MACs, pero obtiene **62,38 % de accuracy int8**, por debajo del mínimo de Bronce; por eso no compite en esa categoría. Su score de 0,0911 no compensa el incumplimiento del requisito de accuracy. La variante del canal 25 supera el umbral de accuracy, aunque su score informado es levemente mayor que el del baseline. Los archivos generados por el experimento —checkpoints, ONNX, reportes JSON y binarios ESP-DL— están en [`src/notebooks/salidas_pruning/`](src/notebooks/salidas_pruning/). [Notebook de poda](src/notebooks/5-experimentos-poda.ipynb)
+
+### Resultados de los notebooks 8, 9 y 10
+
+Los notebooks 8, 9 y 10 evaúan sus modelos ONNX sobre el conjunto de test de CIFAR-100 (10.000 imágenes). En estas pruebas se crearon arquitecturas menos densas, logrando bajar notablemente el score, pero sin poder alcanzar la accuracy mínima que requiere el nivel de bronce. Se deja constancia de los resultados en el repositorio.
+
+| Notebook | Accuracy float | Accuracy int8 | Pesos `.espdl` | Pico de activaciones | MACs | Score | Resultado |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [8-nuevo-candidato](src/notebooks/8-nuevo-candidato.ipynb) | 61,63 % | 60,50 % | 96,7 KB | 18 KB | 7,40 M | 0,0804 | No alcanza Bronce |
+| [9-nuevo-candidato](src/notebooks/9-nuevo-candidato.ipynb) | 61,48 % | 60,55 % | 70,12 KB | 15 KB | 5,59 M | 0,0689 | No alcanza Bronce |
+| [10-nuevo-candidato](src/notebooks/10-nuevo-candidato.ipynb) | 62.34% | 61.68% | 70,12 KB | 20 KB | 9.08 M | 0.0830 | No alcanza Bronce |
+
+Los modelos 8, 9 y 10 quedan por debajo del umbral de Bronce (63 % de accuracy int8), aunque el 9 reduce el tamaño, las activaciones y los MACs frente al 8 y al 10. 
 
 ## Organización
 
